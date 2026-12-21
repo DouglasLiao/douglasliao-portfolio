@@ -12,6 +12,7 @@ import { GitHubIcon } from '@/components/ui/BrandIcons'
 import { ArchitectureDiagram } from '@/components/projects/ArchitectureDiagram'
 import { StatusList } from '@/components/projects/StatusList'
 import { SystemMapFigure } from '@/components/projects/SystemMapFigure'
+import { ProgressNote } from '@/components/projects/ProgressNote'
 import { NotFoundPage } from './NotFoundPage'
 
 function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -84,6 +85,7 @@ export function ProjectDetailsPage() {
           {project.name}
         </h1>
         <p className="mt-5 text-lg text-muted">{l(project.tagline)}</p>
+        <ProgressNote project={project} />
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <ExternalLink
             href={repositoryUrl(project)}

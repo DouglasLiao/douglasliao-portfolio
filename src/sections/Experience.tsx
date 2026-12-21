@@ -8,8 +8,9 @@ import { TechBadge } from '@/components/ui/Badge'
 export function Experience() {
   const { locale, t, l } = useI18n()
   if (experience.length === 0) return null
-  const period = (start: string, end: string | null) =>
-    `${formatMonth(start, locale)} – ${end ? formatMonth(end, locale) : t.experience.current}`
+  const until = (end: string | null) => (end ? formatMonth(end, locale) : t.experience.current)
+  const period = (start: string | undefined, end: string | null) =>
+    start ? `${formatMonth(start, locale)} – ${until(end)}` : until(end)
 
   return (
     <Section id="experience" title={t.experience.title}>
@@ -25,6 +26,7 @@ export function Experience() {
                 {l(job.role)} · {job.organization}
               </h3>
               {job.location && <p className="text-sm text-muted">{l(job.location)}</p>}
+              {job.summary && <p className="mt-1 text-muted">{l(job.summary)}</p>}
               <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-line-strong">
                 {l(job.responsibilities).map((r) => (
                   <li key={r}>{r}</li>

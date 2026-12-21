@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ArrowRight, FileText } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { paths } from '@/lib/routes'
 import { profile } from '@/data/profile/profile'
@@ -10,7 +10,7 @@ const secondary =
   'inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-line-strong hover:bg-surface'
 
 export function Hero() {
-  const { locale, t } = useI18n()
+  const { locale, t, l } = useI18n()
   return (
     <section aria-labelledby="hero-title" className="py-16 sm:py-24">
       <div className="container-page grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
@@ -47,15 +47,17 @@ export function Hero() {
                 {t.hero.linkedin}
               </ExternalLink>
             )}
-            {profile.resumeUrl && (
-              <ExternalLink
-                href={profile.resumeUrl}
+            {profile.resume && (
+              <a
+                href={l(profile.resume)}
+                download=""
+                type="application/pdf"
                 className={secondary}
                 data-testid="hero-resume"
               >
-                <FileText size={16} aria-hidden="true" />
-                {t.hero.resume}
-              </ExternalLink>
+                <Download size={16} aria-hidden="true" />
+                {t.contact.downloadCv}
+              </a>
             )}
           </div>
         </div>

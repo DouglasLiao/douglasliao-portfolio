@@ -29,6 +29,27 @@ test('language selector lists English first', async ({ page }) => {
   await expect(selector.getByRole('link')).toHaveText([/^EN/, /^PT/])
 })
 
+test('the CV download serves both PDFs', async ({ page, request }) => {
+  await page.goto('/en')
+  await expect(page.getByTestId('contact-resume')).toHaveAttribute(
+    'href',
+    '/cv/douglas-liao-cv-en.pdf'
+  )
+  for (const lang of ['en', 'pt']) {
+    const response = await request.get(`/cv/douglas-liao-cv-${lang}.pdf`)
+    expect(response.status()).toBe(200)
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+  }
+})
+
+test('unfinished projects are marked as in progress', async ({ page }) => {
+  await page.goto('/en/projects')
+  await expect(page.getByTestId('progress-sentinela')).toContainText('In progress')
+  await expect(page.getByTestId('progress-bemfarma')).toHaveCount(0)
+  await page.goto('/pt/projects/sentinela')
+  await expect(page.getByTestId('progress-sentinela')).toContainText('Em andamento')
+})
+
 test('contact lists the LinkedIn profile', async ({ page }) => {
   await page.goto('/en')
   const link = page.getByTestId('contact-linkedin')

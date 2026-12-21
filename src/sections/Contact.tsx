@@ -1,4 +1,4 @@
-import { FileText, Mail } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useI18n } from '@/i18n'
 import { profile } from '@/data/profile/profile'
@@ -12,11 +12,12 @@ interface Channel {
   value: string
   href: string
   icon: ReactNode
-  external: boolean
+  /** external: new tab; download: file saved by the browser; internal: same tab (mailto). */
+  kind: 'external' | 'download' | 'internal'
 }
 
 export function Contact() {
-  const { t } = useI18n()
+  const { t, l } = useI18n()
   const candidates: (Channel | null)[] = [
     profile.email
       ? {
@@ -25,7 +26,7 @@ export function Contact() {
           value: profile.email,
           href: `mailto:${profile.email}`,
           icon: <Mail size={18} aria-hidden="true" />,
-          external: false
+          kind: 'internal'
         }
       : null,
     {
@@ -34,7 +35,7 @@ export function Contact() {
       value: profile.githubUrl.replace('https://', ''),
       href: profile.githubUrl,
       icon: <GitHubIcon />,
-      external: true
+      kind: 'external'
     },
     profile.linkedinUrl
       ? {
@@ -43,17 +44,17 @@ export function Contact() {
           value: profile.linkedinUrl.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''),
           href: profile.linkedinUrl,
           icon: <LinkedInIcon />,
-          external: true
+          kind: 'external'
         }
       : null,
-    profile.resumeUrl
+    profile.resume
       ? {
           id: 'resume',
-          label: t.hero.resume,
-          value: 'PDF',
-          href: profile.resumeUrl,
-          icon: <FileText size={18} aria-hidden="true" />,
-          external: true
+          label: t.contact.downloadCv,
+          value: t.contact.cvFile,
+          href: l(profile.resume),
+          icon: <Download size={18} aria-hidden="true" />,
+          kind: 'download'
         }
       : null
   ]
@@ -68,6 +69,8 @@ export function Contact() {
               <span className="text-muted">{c.icon}</span>
               <span className="min-w-0">
                 <span className="block text-sm text-muted">{c.label}</span>
+                {/* Keeps label and value apart for screen readers and search engines. */}
+                <span className="sr-only">: </span>
                 <span className="block truncate font-medium">{c.value}</span>
               </span>
             </>
@@ -76,12 +79,18 @@ export function Contact() {
             'flex items-center gap-4 rounded-lg border border-line p-4 transition-colors hover:border-line-strong hover:bg-surface'
           return (
             <li key={c.id}>
-              {c.external ? (
+              {c.kind === 'external' ? (
                 <ExternalLink href={c.href} className={cls} data-testid={`contact-${c.id}`}>
                   {content}
                 </ExternalLink>
               ) : (
-                <a href={c.href} className={cls} data-testid={`contact-${c.id}`}>
+                <a
+                  href={c.href}
+                  download={c.kind === 'download' ? '' : undefined}
+                  type={c.kind === 'download' ? 'application/pdf' : undefined}
+                  className={cls}
+                  data-testid={`contact-${c.id}`}
+                >
                   {content}
                 </a>
               )}

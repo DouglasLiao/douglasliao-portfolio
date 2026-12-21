@@ -230,6 +230,25 @@ export const bemfarma: Project = {
     },
     {
       title: {
+        pt: 'Kafka só para sincronizar dados derivados',
+        en: 'Kafka only to synchronise derived data'
+      },
+      context: {
+        pt: 'Os contextos precisam sincronizar dados derivados sem consultar as tabelas uns dos outros. Ler o banco de outro módulo cria acoplamento; um banco por contexto traria complexidade operacional e transacional antes de haver deploy independente.',
+        en: 'Contexts need to synchronise derived data without querying each other’s tables. Reading another module’s database creates coupling; a database per context would add operational and transactional complexity before any independent deployment is needed.'
+      },
+      decision: {
+        pt: 'Um único PostgreSQL, com cada contexto dono do seu schema. Eventos de domínio versionados saem do outbox para tópicos Kafka (bemfarma.<contexto>.<fato>.v<versão>), com retries limitados e tópicos .dlq. Projeções alimentadas pelo Kafka são eventualmente consistentes e nunca decidem checkout, pagamento ou estoque.',
+        en: 'One PostgreSQL database, with each context owning its schema. Versioned domain events leave the outbox for Kafka topics (bemfarma.<context>.<fact>.v<version>), with bounded retries and .dlq topics. Kafka-fed projections are eventually consistent and never decide checkout, payment or inventory.'
+      },
+      tradeoff: {
+        pt: 'Exige relay, contratos versionados, tratamento de dead letters e replay. Hoje as reservas de estoque são o único produtor; ainda não há consumidor de projeção nem métricas de lag.',
+        en: 'Requires a relay, versioned contracts, dead-letter handling and replay. Today inventory reservations are the only producer; there is no projection consumer or lag metric yet.'
+      },
+      source: { path: 'docs/adr/0012-modular-persistence-kafka-events.md' }
+    },
+    {
+      title: {
         pt: 'Migração de Django para FastAPI + SQLAlchemy',
         en: 'Migration from Django to FastAPI + SQLAlchemy'
       },

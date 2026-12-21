@@ -22,6 +22,7 @@ export function validateProject(project: Project): string[] {
 
   checkText(project.category, 'category')
   checkText(project.tagline, 'tagline')
+  if (project.progress) checkText(project.progress, 'progress')
   checkText(project.overview, 'overview')
   checkText(project.problem, 'problem')
   checkText(project.architecture.summary, 'architecture.summary')

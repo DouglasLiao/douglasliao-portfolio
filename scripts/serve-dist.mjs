@@ -16,6 +16,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.xml': 'application/xml',
+  '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8'
 }
 

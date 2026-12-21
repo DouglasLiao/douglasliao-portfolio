@@ -7,6 +7,7 @@ import { repositoryUrl } from '@/data/projects'
 import { TechBadge } from '@/components/ui/Badge'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
+import { ProgressNote } from './ProgressNote'
 
 export function ProjectCard({
   project,
@@ -31,6 +32,7 @@ export function ProjectCard({
         {project.name}
       </Heading>
       <p className="mt-3 text-muted">{l(project.tagline)}</p>
+      <ProgressNote project={project} compact />
       <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t.caseStudy.stack}>
         {project.cardTechnologies.map((tech) => (
           <li key={tech}>

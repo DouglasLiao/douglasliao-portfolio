@@ -3,7 +3,7 @@
     "htmlLang": "en",
     "ogLocale": "en_US",
     "siteTitle": "Douglas Liao · Software Engineer",
-    "homeDescription": "Portfolio of Douglas Liao, backend and full stack software engineer. Technical case studies on transactional consistency, business rules and operational automation.",
+    "homeDescription": "Portfolio of Douglas Liao, Python full stack developer with 5 years at ZPE Systems on a SaaS platform used in the US and Europe. Case studies on transactional consistency, business rules and operational automation.",
     "projectsTitle": "Projects",
     "projectsDescription": "Three independent software engineering projects: BemFarma, Quitto and Sentinela.",
     "notFoundTitle": "Page not found"
@@ -32,10 +32,9 @@
   "hero": {
     "role": "Software Engineer",
     "specialization": "Backend and Full Stack",
-    "summary": "I build backend and full stack systems with Python and TypeScript. My recent projects study transactional consistency, business-rule modeling and operational automation, with architecture decisions that are documented and tested.",
+    "summary": "Full stack developer with 5 years at ZPE Systems building ZPE Cloud, a SaaS platform in production for customers in the US and Europe: Django and Celery backend, React and TypeScript frontend, Go microservices. In my own projects I study transactional consistency, business-rule modeling and operational automation.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "Resume",
     "seeProjects": "See projects"
   },
   "about": {
@@ -55,7 +54,8 @@
     "intro": "Three independent projects, each with a different engineering concern. They are study projects under active development; every case study separates what is implemented from what is planned.",
     "repository": "Repository",
     "caseStudy": "Case study",
-    "viewAll": "View all projects"
+    "viewAll": "View all projects",
+    "inProgress": "In progress"
   },
   "caseStudy": {
     "overview": "Overview",
@@ -112,7 +112,9 @@
   "contact": {
     "title": "Contact",
     "text": "For opportunities and technical conversations, the channels below are the best way to reach me.",
-    "email": "Email"
+    "email": "Email",
+    "downloadCv": "Download CV",
+    "cvFile": "PDF · English"
   },
   "footer": {
     "builtWith": "Built with React, TypeScript and Vite. Source code of this site:",

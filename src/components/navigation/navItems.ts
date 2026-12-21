@@ -6,8 +6,8 @@ import { experience } from '@/data/experience/experience'
 export function navItems(t: Messages): { id: SectionId; label: string }[] {
   const items: { id: SectionId; label: string }[] = [
     { id: 'about', label: t.nav.about },
-    { id: 'projects', label: t.nav.projects },
     { id: 'experience', label: t.nav.experience },
+    { id: 'projects', label: t.nav.projects },
     { id: 'skills', label: t.nav.skills },
     { id: 'contact', label: t.nav.contact }
   ]

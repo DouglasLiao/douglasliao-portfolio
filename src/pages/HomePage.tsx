@@ -10,8 +10,8 @@ export function HomePage() {
     <>
       <Hero />
       <About />
-      <Projects />
       <Experience />
+      <Projects />
       <Skills />
       <Contact />
     </>

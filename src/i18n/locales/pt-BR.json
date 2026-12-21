@@ -3,7 +3,7 @@
     "htmlLang": "pt-BR",
     "ogLocale": "pt_BR",
     "siteTitle": "Douglas Liao · Engenheiro de Software",
-    "homeDescription": "Portfólio de Douglas Liao, engenheiro de software backend e full stack. Estudos de caso técnicos sobre consistência transacional, regras de negócio e automação operacional.",
+    "homeDescription": "Portfólio de Douglas Liao, desenvolvedor Python full stack com 5 anos na ZPE Systems em uma plataforma SaaS usada nos EUA e na Europa. Estudos de caso sobre consistência transacional, regras de negócio e automação operacional.",
     "projectsTitle": "Projetos",
     "projectsDescription": "Três projetos independentes de engenharia de software: BemFarma, Quitto e Sentinela.",
     "notFoundTitle": "Página não encontrada"
@@ -32,10 +32,9 @@
   "hero": {
     "role": "Engenheiro de Software",
     "specialization": "Backend e Full Stack",
-    "summary": "Desenvolvo sistemas backend e full stack com Python e TypeScript. Meus projetos recentes estudam consistência transacional, modelagem de regras de negócio e automação operacional, com decisões de arquitetura documentadas e testadas.",
+    "summary": "Desenvolvedor full stack com 5 anos na ZPE Systems construindo a ZPE Cloud, plataforma SaaS em produção para clientes nos EUA e na Europa: backend em Django e Celery, frontend em React e TypeScript, microsserviços em Go. Nos meus projetos próprios estudo consistência transacional, modelagem de regras de negócio e automação operacional.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "Currículo",
     "seeProjects": "Ver projetos"
   },
   "about": {
@@ -55,7 +54,8 @@
     "intro": "Três projetos independentes, cada um com uma preocupação de engenharia diferente. São projetos de estudo e estão em desenvolvimento; cada estudo de caso separa o que está implementado do que está planejado.",
     "repository": "Repositório",
     "caseStudy": "Estudo de caso",
-    "viewAll": "Ver todos os projetos"
+    "viewAll": "Ver todos os projetos",
+    "inProgress": "Em andamento"
   },
   "caseStudy": {
     "overview": "Visão geral",
@@ -112,7 +112,9 @@
   "contact": {
     "title": "Contato",
     "text": "Para oportunidades e conversas técnicas, os canais abaixo são os melhores caminhos.",
-    "email": "E-mail"
+    "email": "E-mail",
+    "downloadCv": "Baixar currículo",
+    "cvFile": "PDF · Português"
   },
   "footer": {
     "builtWith": "Feito com React, TypeScript e Vite. Código-fonte deste site:",

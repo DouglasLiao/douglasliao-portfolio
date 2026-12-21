@@ -26,17 +26,29 @@ describe('home page', () => {
     expect(screen.getByRole('heading', { name: 'Skills' })).toBeInTheDocument()
   })
 
-  it('hides channels and sections that are not confirmed yet', () => {
+  it('shows the confirmed experience before the projects', () => {
     renderAt('/en')
-    if (!profile.linkedinUrl) expect(screen.queryByTestId('hero-linkedin')).toBeNull()
-    if (!profile.resumeUrl) expect(screen.queryByTestId('hero-resume')).toBeNull()
-    expect(screen.queryByRole('heading', { name: 'Professional experience' })).toBeNull()
+    const experience = screen.getByRole('heading', { level: 2, name: 'Professional experience' })
+    const projects = screen.getByRole('heading', { level: 2, name: 'Projects' })
+    expect(
+      experience.compareDocumentPosition(projects) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    expect(screen.getByText(/Full Stack Developer · ZPE Systems/)).toBeInTheDocument()
+    expect(screen.getByText(/Aug 2023/)).toBeInTheDocument()
+  })
+
+  it('offers the CV in the current language', () => {
+    renderAt('/pt')
+    expect(screen.getByTestId('hero-resume')).toHaveAttribute('href', '/cv/douglas-liao-cv-pt.pdf')
+    expect(screen.getByTestId('contact-resume')).toHaveAttribute('download')
   })
 
   it('links contact and project cards to the right places', () => {
     renderAt('/en')
     expect(screen.getByTestId('contact-github')).toHaveAttribute('href', profile.githubUrl)
     expect(screen.getByTestId('contact-github')).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.getByTestId('contact-github')).toHaveTextContent('GitHub: github.com/DouglasLiao')
+    expect(screen.queryByTestId('contact-email')).toBeNull()
     expect(screen.getByTestId('contact-linkedin')).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/douglas-liao/'

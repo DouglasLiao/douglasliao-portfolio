@@ -14,13 +14,17 @@ export const sentinela: Project = {
     en: 'Automation · Observability · Distributed systems'
   },
   tagline: {
-    pt: 'Agente de triagem de incidentes: recebe alertas, investiga com ferramentas somente leitura e só executa ações após aprovação humana.',
-    en: 'Incident triage agent: receives alerts, investigates with read-only tools and only runs actions after human approval.'
+    pt: 'Agente de triagem de incidentes em construção: vai investigar alertas com ferramentas somente leitura e só executar ações após aprovação humana.',
+    en: 'Incident triage agent under construction: it will investigate alerts with read-only tools and only run actions after human approval.'
+  },
+  progress: {
+    pt: 'Passo 1 de 4 concluído: recebimento e deduplicação de alertas, máquina de estados e contrato com o BemFarma. O agente, a aprovação humana e a execução de ações ainda não existem.',
+    en: 'Step 1 of 4 done: alert intake and deduplication, the state machine and the BemFarma contract. The agent, human approval and action execution do not exist yet.'
   },
   cardTechnologies: ['Python 3.12', 'Flask', 'Pydantic', 'Celery', 'Redis', 'OpenAPI'],
   overview: {
-    pt: 'Sentinela é um agente de triagem de incidentes. Ele recebe um alerta de produção, investiga o sistema monitorado com ferramentas somente leitura e devolve um diagnóstico com evidências e uma ação sugerida. A ação só roda depois que uma pessoa a aprova. O sistema monitorado é o BemFarma; enquanto a API de operações do BemFarma não existe, o Sentinela traz um BemFarma falso que implementa o mesmo contrato.',
-    en: 'Sentinela is an incident triage agent. It receives a production alert, investigates the monitored system with read-only tools and returns a diagnosis with evidence and a suggested action. The action only runs after a person approves it. The monitored system is BemFarma; until BemFarma’s operations API exists, Sentinela ships a fake BemFarma that implements the same contract.'
+    pt: 'Sentinela é um agente de triagem de incidentes em construção. O objetivo: receber um alerta de produção, investigar o sistema monitorado com ferramentas somente leitura e devolver um diagnóstico com evidências e uma ação sugerida, que só roda depois que uma pessoa a aprova. Hoje, no passo 1 de 4 do roadmap, existem o recebimento de alertas, a máquina de estados da investigação e o contrato de integração; o agente em si ainda não foi construído. O sistema monitorado é o BemFarma; enquanto a API de operações do BemFarma não existe, o Sentinela traz um BemFarma falso que implementa o mesmo contrato.',
+    en: 'Sentinela is an incident triage agent under construction. The goal: receive a production alert, investigate the monitored system with read-only tools and return a diagnosis with evidence and a suggested action, which only runs after a person approves it. Today, at step 1 of 4 of the roadmap, alert intake, the investigation state machine and the integration contract exist; the agent itself is not built yet. The monitored system is BemFarma; until BemFarma’s operations API exists, Sentinela ships a fake BemFarma that implements the same contract.'
   },
   problem: {
     pt: 'Um agente que diagnostica incidentes precisa ler logs, filas, deploys e consultas lentas, mas não pode ganhar, por consequência, a capacidade de alterar o sistema. Alertas chegam repetidos e por mais de uma origem, a integração com o sistema monitorado precisa de um contrato estável antes de ele estar pronto, e todo dado vindo do sistema monitorado deve ser tratado como dado não confiável, nunca como instrução.',

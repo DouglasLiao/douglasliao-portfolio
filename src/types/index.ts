@@ -91,6 +91,8 @@ export interface Project {
   repository: { owner: string; name: string; branch: string }
   category: Localized
   tagline: Localized
+  /** Set while the project is unfinished: what exists today, shown next to an "in progress" tag. */
+  progress?: Localized
   cardTechnologies: string[]
   overview: Localized
   problem: Localized
@@ -111,6 +113,8 @@ export interface ExperienceEntry {
   start: string // YYYY-MM
   end: string | null // null = current
   location?: Localized
+  /** One line on what the product is, shown under the role. */
+  summary?: Localized
   responsibilities: Localized<string[]>
   technologies: string[]
 }
@@ -118,7 +122,8 @@ export interface ExperienceEntry {
 export interface EducationEntry {
   institution: string
   degree: Localized
-  start: string
+  /** YYYY-MM; omitted when only the completion date is known. */
+  start?: string
   end: string | null
 }
 
