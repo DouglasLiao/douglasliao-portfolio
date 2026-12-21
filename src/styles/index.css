@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components use only these semantic names (bg-surface, text-muted …),
+ * so light and dark themes share one hierarchy. See docs/DESIGN_SYSTEM.md.
+ */
+:root {
+  --c-bg: #ffffff;
+  --c-surface: #f6f6f4;
+  --c-surface-2: #eeeeeb;
+  --c-border: #e2e2de;
+  --c-border-strong: #c9c9c3;
+  --c-fg: #18181a;
+  --c-muted: #55555c; /* 7.4:1 on --c-bg */
+  --c-accent: #1f5f8b; /* 6.8:1 on --c-bg */
+  --c-accent-soft: #e8f0f6;
+  --c-ok: #2f6b3a;
+  --c-info: #1f5f8b;
+  --c-warn: #85540f;
+  --c-plan: #5b5b66;
+}
+
+.dark {
+  --c-bg: #17181a;
+  --c-surface: #1f2023;
+  --c-surface-2: #27292d;
+  --c-border: #303237;
+  --c-border-strong: #44474e;
+  --c-fg: #ececea;
+  --c-muted: #a6a7ad; /* 7.6:1 on --c-bg */
+  --c-accent: #7fb6dc; /* 8.1:1 on --c-bg */
+  --c-accent-soft: #1d2a34;
+  --c-ok: #8cc79a;
+  --c-info: #7fb6dc;
+  --c-warn: #e2b46a;
+  --c-plan: #b3b3bd;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-border);
+  --color-line-strong: var(--c-border-strong);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-ok: var(--c-ok);
+  --color-info: var(--c-info);
+  --color-warn: var(--c-warn);
+  --color-plan: var(--c-plan);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Charter, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-fg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--c-accent-soft);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .prose-text {
+    max-width: 68ch;
+  }
+  .link {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

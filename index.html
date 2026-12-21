@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Douglas Liao" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/douglas-liao.jpg" />
+    <!--app-head-->
+    <script>
+      // Apply the theme before first paint to avoid a flash (see src/lib/theme.ts).
+      ;(function () {
+        try {
+          var s = localStorage.getItem('theme')
+          var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+          var r = document.documentElement
+          if (dark) r.classList.add('dark')
+          r.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

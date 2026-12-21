@@ -1,0 +1,138 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768
+
+async function noHorizontalOverflow(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+}
+
+test('root redirects to the browser language', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/(pt|en)$/)
+})
+
+test('root honours a stored language', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'en'))
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/en$/)
+})
+
+test('home page has prerendered metadata and content', async ({ page }) => {
+  await page.goto('/pt')
+  await expect(page).toHaveTitle('Douglas Liao · Engenheiro de Software')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/pt$/)
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Douglas Liao/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Douglas Liao' })).toBeVisible()
+  await expect(page.getByAltText('Retrato de Douglas Liao')).toBeVisible()
+  await noHorizontalOverflow(page)
+})
+
+test('navigation reaches sections and case studies', async ({ page }) => {
+  await page.goto('/en')
+  if (isMobile(page)) {
+    await page.getByTestId('menu-button').click()
+    await expect(page.getByTestId('mobile-menu')).toBeVisible()
+    await page.getByTestId('mobile-menu').getByRole('link', { name: 'Projects' }).click()
+    await expect(page.getByTestId('mobile-menu')).toBeHidden()
+  } else {
+    await page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Projects' })
+      .click()
+  }
+  await expect(page).toHaveURL(/\/en#projects$/)
+  await expect(page.locator('#projects')).toBeInViewport()
+
+  await page
+    .getByTestId('project-card-sentinela')
+    .getByRole('link', { name: /Case study/ })
+    .click()
+  await expect(page).toHaveURL(/\/en\/projects\/sentinela$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Sentinela' })).toBeVisible()
+  await expect(page).toHaveTitle(/Sentinela/)
+})
+
+for (const slug of ['bemfarma', 'quitto', 'sentinela']) {
+  test(`case study ${slug} loads directly in both languages`, async ({ page }) => {
+    for (const [lang, heading] of [
+      ['pt', 'Estado atual da implementação'],
+      ['en', 'Current implementation status']
+    ] as const) {
+      const response = await page.goto(`/${lang}/projects/${slug}`)
+      expect(response?.status()).toBe(200)
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible()
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1)
+      await noHorizontalOverflow(page)
+    }
+  })
+}
+
+test('language switch keeps the page and persists', async ({ page }) => {
+  await page.goto('/pt/projects/quitto')
+  await page.getByRole('link', { name: 'English' }).click()
+  await expect(page).toHaveURL(/\/en\/projects\/quitto$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { level: 2, name: 'Overview' })).toBeVisible()
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/en$/)
+})
+
+test('theme toggle switches and persists across reloads', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/en')
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+  await page.getByTestId('theme-toggle').click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible()
+})
+
+test('unknown routes return 404 with the not-found page', async ({ page }) => {
+  for (const url of ['/en/projects/unknown', '/nothing-here']) {
+    const response = await page.goto(url)
+    expect(response?.status()).toBe(404)
+    await expect(page.getByTestId('not-found')).toBeVisible()
+  }
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+})
+
+test('external links open safely', async ({ page }) => {
+  await page.goto('/en')
+  const github = page.getByTestId('contact-github')
+  await expect(github).toHaveAttribute('href', 'https://github.com/DouglasLiao')
+  await expect(github).toHaveAttribute('target', '_blank')
+  await expect(github).toHaveAttribute('rel', 'noopener noreferrer')
+})
+
+test('keyboard users can skip to content', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium')
+  await page.goto('/en')
+  await page.keyboard.press('Tab')
+  const skip = page.getByRole('link', { name: 'Skip to content' })
+  await expect(skip).toBeFocused()
+  await expect(skip).toBeVisible()
+})
+
+test('sitemap and robots are published', async ({ request }) => {
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.status()).toBe(200)
+  const xml = await sitemap.text()
+  expect(xml.match(/<loc>/g)).toHaveLength(10)
+  const robots = await (await request.get('/robots.txt')).text()
+  expect(robots).toContain('Sitemap:')
+})
+
+test('the hydrated page logs no errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/en/projects/bemfarma')
+  await page.getByRole('link', { name: 'Português' }).click()
+  await expect(page).toHaveURL(/\/pt\/projects\/bemfarma$/)
+  expect(errors).toEqual([])
+})
