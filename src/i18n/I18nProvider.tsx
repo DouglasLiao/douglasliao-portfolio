@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import type { Locale, Localized } from '@/types'
 import { messages } from './messages'
-import type { Messages } from './locales/pt-BR'
+import type { Messages } from './messages'
 
 interface I18nValue {
   locale: Locale

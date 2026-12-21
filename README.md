@@ -38,7 +38,7 @@ trailing commas), architecture, content-accuracy and security rules. Use Convent
 | Employment and education | `src/data/experience/experience.ts` (section hidden while empty) |
 | Case studies             | `src/data/projects/<slug>.ts`                                    |
 | Skills                   | `src/data/skills/skills.ts`                                      |
-| Interface text           | `src/i18n/locales/pt-BR.ts` and `en.ts`                          |
+| Interface text           | `src/i18n/locales/pt-BR.json` and `en.json`                      |
 
 Read [docs/CONTENT_POLICY.md](docs/CONTENT_POLICY.md) first: every claim carries an evidence level
 and a source path in the original repository.

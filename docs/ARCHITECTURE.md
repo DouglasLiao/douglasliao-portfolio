@@ -31,8 +31,9 @@ browser language, then Portuguese, using an inline script before the bundle load
 
 ### 3. Typed translations instead of i18next
 
-UI strings live in `src/i18n/locales/*.ts`. `en.ts` is typed as `Messages`, derived from
-`pt-BR.ts`, so a missing key is a compile error, and a unit test checks that list lengths match.
+UI strings live in plain JSON files, `src/i18n/locales/pt-BR.json` and `en.json`. `Messages` is the
+type TypeScript infers from `pt-BR.json` and `en.json` is assigned to it, so a missing key is a
+compile error; a unit test checks that both files have the same keys and list lengths.
 Long-form project content is stored next to the data as `{ pt, en }` pairs. This removes a runtime
 dependency and string-key lookups.
 
@@ -48,6 +49,25 @@ its navigation link disappear while `experience` is empty.
 Tokens are CSS variables switched by `.dark` on `<html>` (`src/styles/index.css`). An inline script
 in `index.html` applies the stored or system theme before first paint. React reads the theme with
 `useSyncExternalStore`, rendering "light" on the server so hydration matches.
+
+### 6. System maps with React Flow, loaded on demand
+
+Each case study shows how the parts of the system communicate (`SystemMap` in
+`src/data/projects/systems/`): services, workers, stores and brokers as nodes, calls and messages
+as edges, each with an evidence level. `@xyflow/react` renders it, because pan, zoom and fit-to-view
+make a 9–10 node map readable on any screen.
+
+- React Flow measures the DOM, so it is never prerendered. `SystemMapFigure` renders the legend
+  and a text list of every connection at build time; the canvas (`SystemFlowCanvas`) is a
+  `React.lazy` chunk (~87 kB gzipped with CSS) that loads only on case-study pages after hydration.
+- The text list is the accessible and indexable version; the canvas is a visual aid.
+- Positions are written by hand in the data (no auto-layout dependency); `pickSides()` in
+  `src/lib/systemMap.ts` chooses which sides an edge connects. `validateSystemMap()` rejects
+  unknown endpoints, duplicates and isolated nodes.
+- The canvas is read-only: no dragging, selecting or connecting. Wheel scrolling keeps scrolling
+  the page; touch devices pinch to zoom instead of panning, so the page never traps a finger.
+- Theme: React Flow's CSS variables are mapped to our tokens in `src/styles/index.css`, and its
+  stylesheet already follows the `.dark` class on `<html>`.
 
 ## Layout
 
@@ -83,4 +103,4 @@ separate page would duplicate content.
 
 ## Dependencies
 
-Runtime: `react`, `react-dom`, `react-router`, `lucide-react`. Everything else is a dev dependency.
+Runtime: `react`, `react-dom`, `react-router`, `lucide-react` and `@xyflow/react` (case-study pages only). Everything else is a dev dependency.

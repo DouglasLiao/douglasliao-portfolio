@@ -1,6 +1,10 @@
 import { LOCALES, type Locale } from '@/types'
-import { ptBR, type Messages } from './locales/pt-BR'
-import { en } from './locales/en'
+import ptBR from './locales/pt-BR.json'
+import enJson from './locales/en.json'
+
+/** The pt-BR file defines the shape; en.json must match it (checked here and in tests). */
+export type Messages = typeof ptBR
+const en: Messages = enJson
 
 export const DEFAULT_LOCALE: Locale = 'pt'
 export const LANG_STORAGE_KEY = 'lang'

@@ -1,4 +1,5 @@
 import type { Project } from '@/types'
+import { bemfarmaSystem } from './systems/bemfarma'
 
 /**
  * Evidence: github.com/DouglasLiao/bemfarma (branch master), read on 2026-12-21.
@@ -46,6 +47,7 @@ export const bemfarma: Project = {
       pt: 'O backend é um monólito modular em FastAPI. Cada contexto (accounts, catalog, inventory, pricing, ordering, payments e outros) é dono dos seus modelos e migrações e expõe apenas contratos públicos; o import-linter impede que um módulo acesse o interior de outro. O PostgreSQL é a fonte de verdade transacional. Kafka transporta eventos já confirmados e nunca decide estoque ou checkout.',
       en: 'The backend is a FastAPI modular monolith. Each context (accounts, catalog, inventory, pricing, ordering, payments and others) owns its models and migrations and exposes only public contracts; import-linter prevents one module from reaching into another. PostgreSQL is the transactional source of truth. Kafka carries events that are already committed and never decides stock or checkout.'
     },
+    system: bemfarmaSystem,
     diagrams: [
       {
         title: {

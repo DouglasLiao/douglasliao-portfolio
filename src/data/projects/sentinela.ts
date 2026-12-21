@@ -1,4 +1,5 @@
 import type { Project } from '@/types'
+import { sentinelaSystem } from './systems/sentinela'
 
 /**
  * Evidence: github.com/DouglasLiao/sentinela (branch main), read on 2026-12-21.
@@ -46,6 +47,7 @@ export const sentinela: Project = {
       pt: 'Camadas domain (máquina de estados, eventos, alertas, sem imports de framework), application (casos de uso e portas), integrations (contrato e cliente HTTP do BemFarma), infrastructure (repositórios e fila), api (Flask + flask-smorest, erros RFC 9457) e worker (Celery). Os repositórios ainda são em memória; SQLAlchemy entra no passo 2.',
       en: 'Layers: domain (state machine, events, alerts, no framework imports), application (use cases and ports), integrations (BemFarma contract and HTTP client), infrastructure (repositories and queue), api (Flask + flask-smorest, RFC 9457 errors) and worker (Celery). Repositories are still in memory; SQLAlchemy arrives in step 2.'
     },
+    system: sentinelaSystem,
     diagrams: [
       {
         title: { pt: 'Fluxo de um alerta', en: 'Flow of an alert' },

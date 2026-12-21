@@ -121,3 +121,47 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* React Flow system maps (components/projects/SystemFlowCanvas.tsx), mapped to our tokens. */
+.system-flow .react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color: var(--c-border-strong);
+  --xy-edge-stroke: var(--c-muted);
+  --xy-edge-stroke-width: 1.4;
+  --xy-edge-label-background-color: var(--c-bg);
+  --xy-edge-label-color: var(--c-fg);
+  --xy-controls-button-background-color: var(--c-bg);
+  --xy-controls-button-background-color-hover: var(--c-surface-2);
+  --xy-controls-button-color: var(--c-fg);
+  --xy-controls-button-color-hover: var(--c-fg);
+  --xy-controls-button-border-color: var(--c-border);
+  --xy-controls-box-shadow: none;
+  --xy-attribution-background-color: transparent;
+  font-family: var(--font-sans);
+}
+.system-flow .react-flow__node {
+  cursor: default;
+}
+.system-flow .system-handle {
+  opacity: 0;
+  pointer-events: none;
+  min-width: 1px;
+  min-height: 1px;
+}
+.system-flow .system-edge--async .react-flow__edge-path {
+  stroke-dasharray: 6 4;
+}
+.system-flow .system-edge--planned {
+  opacity: 0.5;
+}
+.system-flow .react-flow__edge-text {
+  font-size: 11px;
+}
+.system-flow .react-flow__controls {
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.system-flow .react-flow__attribution a {
+  color: var(--c-muted);
+}

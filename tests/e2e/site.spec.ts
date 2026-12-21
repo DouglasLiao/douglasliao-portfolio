@@ -136,3 +136,40 @@ test('the hydrated page logs no errors', async ({ page }) => {
   await expect(page).toHaveURL(/\/pt\/projects\/bemfarma$/)
   expect(errors).toEqual([])
 })
+
+for (const [slug, nodes, edges] of [
+  ['bemfarma', 9, 9],
+  ['quitto', 10, 9],
+  ['sentinela', 9, 9]
+] as const) {
+  test(`${slug} system map renders as an interactive diagram and as text`, async ({ page }) => {
+    await page.goto(`/en/projects/${slug}`)
+    const map = page.getByTestId('system-map')
+    await expect(map.locator('.react-flow__node')).toHaveCount(nodes)
+    await expect(map.locator('.react-flow__edge')).toHaveCount(edges)
+    await expect(map.getByRole('button', { name: 'Zoom in' })).toBeVisible()
+    // The text alternative is prerendered, so it exists before and without JavaScript.
+    await expect(map.getByTestId('system-map-text').locator('li')).toHaveCount(edges)
+    await map.getByText('View connections as text').click()
+    await expect(map.getByTestId('system-map-text')).toBeVisible()
+  })
+}
+
+test('system map follows the language and stays inside the page', async ({ page }) => {
+  await page.goto('/pt/projects/quitto')
+  const map = page.getByTestId('system-map')
+  await expect(map.locator('.react-flow__node', { hasText: 'Navegador' })).toBeVisible()
+  await expect(map.getByRole('button', { name: 'Ampliar' })).toBeVisible()
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('React Flow is not downloaded on the home page', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (r) => r.resourceType() === 'script' && scripts.push(r.url()))
+  await page.goto('/en')
+  await page.waitForLoadState('networkidle')
+  expect(scripts.some((url) => url.includes('SystemFlowCanvas'))).toBe(false)
+})

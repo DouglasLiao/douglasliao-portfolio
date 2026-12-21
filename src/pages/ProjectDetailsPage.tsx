@@ -11,6 +11,7 @@ import { ExternalLink } from '@/components/ui/ExternalLink'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
 import { ArchitectureDiagram } from '@/components/projects/ArchitectureDiagram'
 import { StatusList } from '@/components/projects/StatusList'
+import { SystemMapFigure } from '@/components/projects/SystemMapFigure'
 import { NotFoundPage } from './NotFoundPage'
 
 function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -128,6 +129,12 @@ export function ProjectDetailsPage() {
 
           <CaseSection id="architecture" title={c.architecture}>
             <p className="prose-text">{l(project.architecture.summary)}</p>
+            <h3 id="system-map-title" className="mt-10 font-serif text-xl font-semibold">
+              {t.system.title}
+            </h3>
+            <div className="mt-3">
+              <SystemMapFigure map={project.architecture.system} titleId="system-map-title" />
+            </div>
             <div className="mt-8 space-y-6">
               {project.architecture.diagrams.map((d) => (
                 <ArchitectureDiagram key={d.title.en} diagram={d} />

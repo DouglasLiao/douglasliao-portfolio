@@ -45,6 +45,38 @@ export interface Diagram {
   steps: DiagramStep[]
 }
 
+/** What a box in the system map is. Drives its icon. */
+export type SystemNodeKind =
+  'actor' | 'gateway' | 'frontend' | 'service' | 'worker' | 'datastore' | 'broker' | 'external'
+
+export interface SystemNode {
+  id: string
+  label: string | Localized
+  kind: SystemNodeKind
+  detail: Localized
+  /** Omitted for actors (people, browsers) that are not part of the code. */
+  level?: EvidenceLevel
+  /** Top-left corner on the canvas, in pixels. Laid out by hand for a readable map. */
+  position: { x: number; y: number }
+}
+
+export interface SystemEdge {
+  id: string
+  source: string
+  target: string
+  label: Localized
+  /** sync: request/response; async: message, queue or event. */
+  mode: 'sync' | 'async'
+  level: EvidenceLevel
+}
+
+/** How the parts of a system talk to each other, rendered with React Flow. */
+export interface SystemMap {
+  caption: Localized
+  nodes: SystemNode[]
+  edges: SystemEdge[]
+}
+
 export interface StackGroup {
   label: Localized
   items: string[]
@@ -62,7 +94,7 @@ export interface Project {
   overview: Localized
   problem: Localized
   objectives: Localized<string[]>
-  architecture: { summary: Localized; diagrams: Diagram[] }
+  architecture: { summary: Localized; system: SystemMap; diagrams: Diagram[] }
   stack: StackGroup[]
   features: StatusItem[]
   decisions: Decision[]

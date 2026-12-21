@@ -1,4 +1,5 @@
 import type { Project } from '@/types'
+import { quittoSystem } from './systems/quitto'
 
 /**
  * Evidence: github.com/DouglasLiao/quitto (branch main), read on 2026-12-21.
@@ -54,6 +55,7 @@ export const quitto: Project = {
       pt: 'Monorepo com backend Django 5.2 + DRF, frontend React 19 + Vite + MUI + TanStack Query, um design system compartilhado, uma landing page e um gateway Nginx (/api/ → backend, / → frontends). No backend, cada app com regras de negócio segue as camadas api → application (commands, queries, reports) → domain → infrastructure. Testes de AST impedem imports na direção errada.',
       en: 'A monorepo with a Django 5.2 + DRF backend, a React 19 + Vite + MUI + TanStack Query frontend, a shared design system, a landing page and an Nginx gateway (/api/ → backend, / → frontends). In the backend, every app with business rules follows api → application (commands, queries, reports) → domain → infrastructure. AST tests stop imports going the wrong way.'
     },
+    system: quittoSystem,
     diagrams: [
       {
         title: { pt: 'Camadas de uma app do backend', en: 'Layers of a backend app' },

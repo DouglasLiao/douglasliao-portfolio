@@ -24,6 +24,15 @@ The full policy is [`docs/CONTENT_POLICY.md`](../docs/CONTENT_POLICY.md); these 
 - Write both languages in the same change, with the same meaning. Keep technical names in English.
 - Re-run `make test`: `validateProject` rejects empty translations and items without a source.
 
+## System maps
+
+- Nodes are real processes or stores (Compose services, workers, databases, brokers) or actors.
+  Edges are real calls or messages; take them from compose files, client code, configs and ADRs.
+- A connection that exists only as code with no running process says so in the node detail.
+- Planned parts keep `planned`; known gaps (for example a publisher without a subscriber) are
+  `documented`. Keep labels short (about 25 characters); details go in the node.
+- List the source files in the comment at the top of each `systems/*.ts` file.
+
 ## Updating after a repository changes
 
 1. Pull a fresh clone of the source repository (read-only).

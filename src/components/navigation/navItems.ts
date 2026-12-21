@@ -1,4 +1,4 @@
-import type { Messages } from '@/i18n/locales/pt-BR'
+import type { Messages } from '@/i18n/messages'
 import type { SectionId } from '@/lib/routes'
 import { experience } from '@/data/experience/experience'
 

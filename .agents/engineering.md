@@ -33,7 +33,8 @@ app/ → pages/ → sections/ → components/ → lib/, data/, i18n/, types/
 
 ## Internationalisation
 
-- UI strings: `src/i18n/locales/pt-BR.ts` defines the shape; `en.ts` must type-check against it.
+- UI strings: `src/i18n/locales/pt-BR.json` defines the shape; `en.json` must type-check against it
+  and keep the same keys (unit test). JSON only: no functions or interpolation helpers.
 - Content: `{ pt, en }` (`Localized`) fields; read them with `l()` from `useI18n()`.
 - Dates and numbers through `Intl` (`src/lib/date.ts`). Never concatenate translated fragments
   into sentences.

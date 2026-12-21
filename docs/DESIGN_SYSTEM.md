@@ -27,19 +27,20 @@ is 5.9:1 (light) and 6.8:1 (dark), above the 4.5:1 AA threshold.
 
 ## Components
 
-| Component            | File                                                                                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header, mobile menu  | `components/navigation/Header.tsx`                                                                                                                            |
-| Language selector    | `components/navigation/LanguageSelector.tsx`                                                                                                                  |
-| Theme toggle         | `components/navigation/ThemeToggle.tsx`                                                                                                                       |
-| Section + title      | `components/ui/Section.tsx`                                                                                                                                   |
-| Technology badge     | `components/ui/Badge.tsx`                                                                                                                                     |
-| Evidence badge       | `components/ui/EvidenceBadge.tsx` (symbol + text; colour is never the only signal)                                                                            |
-| Project card         | `components/projects/ProjectCard.tsx`                                                                                                                         |
-| Architecture diagram | `components/projects/ArchitectureDiagram.tsx` (HTML, not an image: a numbered grid from 640 px, an arrowed list on phones; planned steps have dashed borders) |
-| Status list          | `components/projects/StatusList.tsx`                                                                                                                          |
-| Experience entry     | `sections/Experience.tsx`                                                                                                                                     |
-| Footer               | `components/layout/Footer.tsx`                                                                                                                                |
+| Component               | File                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header, mobile menu     | `components/navigation/Header.tsx`                                                                                                                            |
+| Language selector       | `components/navigation/LanguageSelector.tsx`                                                                                                                  |
+| Theme toggle            | `components/navigation/ThemeToggle.tsx`                                                                                                                       |
+| Section + title         | `components/ui/Section.tsx`                                                                                                                                   |
+| Technology badge        | `components/ui/Badge.tsx`                                                                                                                                     |
+| Evidence badge          | `components/ui/EvidenceBadge.tsx` (symbol + text; colour is never the only signal)                                                                            |
+| Project card            | `components/projects/ProjectCard.tsx`                                                                                                                         |
+| Architecture diagram    | `components/projects/ArchitectureDiagram.tsx` (HTML, not an image: a numbered grid from 640 px, an arrowed list on phones; planned steps have dashed borders) |
+| System map (React Flow) | `components/projects/SystemMapFigure.tsx` + `SystemFlowCanvas.tsx`: solid = sync, dashed = async, faded dashed box = planned; icon by node kind               |
+| Status list             | `components/projects/StatusList.tsx`                                                                                                                          |
+| Experience entry        | `sections/Experience.tsx`                                                                                                                                     |
+| Footer                  | `components/layout/Footer.tsx`                                                                                                                                |
 
 ## Motion
 

@@ -1,4 +1,5 @@
 import { LOCALES, type Localized, type Project } from '@/types'
+import { validateSystemMap } from '@/lib/systemMap'
 
 /** Returns human-readable problems found in a project's content. Used by tests. */
 export function validateProject(project: Project): string[] {
@@ -58,6 +59,15 @@ export function validateProject(project: Project): string[] {
         typeof s.label !== 'string' && checkText(s.label, `diagrams[${i}].steps[${j}].label`)
     )
   })
+
+  const system = project.architecture.system
+  checkText(system.caption, 'system.caption')
+  system.nodes.forEach((n) => {
+    checkText(n.detail, `system.nodes.${n.id}.detail`)
+    if (typeof n.label !== 'string') checkText(n.label, `system.nodes.${n.id}.label`)
+  })
+  system.edges.forEach((e) => checkText(e.label, `system.edges.${e.id}.label`))
+  validateSystemMap(system.nodes, system.edges).forEach((p) => problems.push(where(`system: ${p}`)))
 
   return problems
 }
