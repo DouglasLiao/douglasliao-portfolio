@@ -11,7 +11,7 @@ else.
 2. On vercel.com → **Add New… → Project**, import the repository. The settings come from
    `vercel.json`. Node 22 or later (`engines` in `package.json`).
 3. Add the environment variable **`VITE_SITE_URL`** = the production origin (e.g.
-   `https://douglasliao-portfolio.vercel.app` or a custom domain), for Production and Preview.
+   `https://douglasliao.vercel.app`, the current production domain, or a custom domain), for Production and Preview.
    Canonical URLs, hreflang, Open Graph and the sitemap are built from it.
 4. Deploy. HTTPS is automatic.
 5. Check: `/` redirects to a language, `/pt/projects/bemfarma` returns 200, `/xyz` returns 404,
