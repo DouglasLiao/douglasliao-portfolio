@@ -5,8 +5,7 @@
 export const profile = {
   name: 'Douglas Liao',
   githubUrl: 'https://github.com/DouglasLiao',
-  /** TODO(owner): confirm, e.g. https://www.linkedin.com/in/<handle> */
-  linkedinUrl: null as string | null,
+  linkedinUrl: 'https://www.linkedin.com/in/douglas-liao/' as string | null,
   /** TODO(owner): add a PDF to public/ and point to it, e.g. /resume-douglas-liao.pdf */
   resumeUrl: null as string | null,
   /** TODO(owner): confirm which address may be public. */

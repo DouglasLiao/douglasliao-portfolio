@@ -6,7 +6,7 @@ import enJson from './locales/en.json'
 export type Messages = typeof ptBR
 const en: Messages = enJson
 
-export const DEFAULT_LOCALE: Locale = 'pt'
+export const DEFAULT_LOCALE: Locale = 'en'
 export const LANG_STORAGE_KEY = 'lang'
 
 export const messages: Record<Locale, Messages> = { pt: ptBR, en }
@@ -19,12 +19,7 @@ export function otherLocale(locale: Locale): Locale {
   return locale === 'pt' ? 'en' : 'pt'
 }
 
-/** Picks the preferred locale: stored choice, then browser language, then default. */
-export function detectLocale(stored: string | null, languages: readonly string[]): Locale {
-  if (isLocale(stored)) return stored
-  for (const lang of languages) {
-    const base = lang.toLowerCase().split('-')[0]
-    if (isLocale(base)) return base
-  }
-  return DEFAULT_LOCALE
+/** Picks the locale for "/": the visitor's stored choice, otherwise English (the default). */
+export function detectLocale(stored: string | null): Locale {
+  return isLocale(stored) ? stored : DEFAULT_LOCALE
 }

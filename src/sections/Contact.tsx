@@ -40,7 +40,7 @@ export function Contact() {
       ? {
           id: 'linkedin',
           label: 'LinkedIn',
-          value: profile.linkedinUrl.replace(/^https:\/\/(www\.)?/, ''),
+          value: profile.linkedinUrl.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''),
           href: profile.linkedinUrl,
           icon: <LinkedInIcon />,
           external: true

@@ -1,4 +1,5 @@
-export const LOCALES = ['pt', 'en'] as const
+/** English first: it is the default language and leads the language selector. */
+export const LOCALES = ['en', 'pt'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /** A value written once per supported language. */

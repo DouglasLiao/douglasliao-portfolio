@@ -24,9 +24,10 @@ smaller than a framework dependency.
 
 ### 2. Language in the URL
 
-`/pt/...` and `/en/...` are separate, crawlable pages with `hreflang` alternates and `x-default`
-pointing to Portuguese. `/` sends visitors to the stored language (`localStorage.lang`), then the
-browser language, then Portuguese, using an inline script before the bundle loads.
+`/en/...` and `/pt/...` are separate, crawlable pages with `hreflang` alternates and `x-default`
+pointing to English, the default language (owner's decision). `/` sends visitors to the stored
+language (`localStorage.lang`), otherwise to English, using an inline script before the bundle loads;
+the browser language is deliberately not used. English also comes first in the language selector.
 `LocaleLayout` stores the language whenever a localised page renders.
 
 ### 3. Typed translations instead of i18next

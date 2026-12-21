@@ -37,6 +37,10 @@ describe('home page', () => {
     renderAt('/en')
     expect(screen.getByTestId('contact-github')).toHaveAttribute('href', profile.githubUrl)
     expect(screen.getByTestId('contact-github')).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.getByTestId('contact-linkedin')).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/douglas-liao/'
+    )
     const card = screen.getByTestId('project-card-quitto')
     expect(within(card).getByRole('link', { name: /Case study/ })).toHaveAttribute(
       'href',

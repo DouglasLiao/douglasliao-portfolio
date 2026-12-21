@@ -33,14 +33,12 @@ describe('translations', () => {
 
 describe('locale detection', () => {
   it('prefers a stored choice', () => {
-    expect(detectLocale('en', ['pt-BR'])).toBe('en')
+    expect(detectLocale('pt')).toBe('pt')
+    expect(detectLocale('en')).toBe('en')
   })
-  it('falls back to the browser language', () => {
-    expect(detectLocale(null, ['en-US', 'pt-BR'])).toBe('en')
-    expect(detectLocale(null, ['pt-PT'])).toBe('pt')
-  })
-  it('ignores invalid stored values and unsupported languages', () => {
-    expect(detectLocale('fr', ['de-DE'])).toBe('pt')
+  it('defaults to English without a valid stored choice', () => {
+    expect(detectLocale(null)).toBe('en')
+    expect(detectLocale('fr')).toBe('en')
   })
   it('validates and swaps locales', () => {
     expect(isLocale('pt')).toBe(true)

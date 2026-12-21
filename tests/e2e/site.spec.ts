@@ -9,15 +9,31 @@ async function noHorizontalOverflow(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0)
 }
 
-test('root redirects to the browser language', async ({ page }) => {
+test('root opens in English by default', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'pt-BR' })
+  const page = await context.newPage()
   await page.goto('/')
-  await expect(page).toHaveURL(/\/(pt|en)$/)
+  await expect(page).toHaveURL(/\/en$/)
+  await context.close()
 })
 
 test('root honours a stored language', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('lang', 'en'))
+  await page.addInitScript(() => localStorage.setItem('lang', 'pt'))
   await page.goto('/')
-  await expect(page).toHaveURL(/\/en$/)
+  await expect(page).toHaveURL(/\/pt$/)
+})
+
+test('language selector lists English first', async ({ page }) => {
+  await page.goto('/pt')
+  const selector = page.getByRole('navigation', { name: 'Idioma' })
+  await expect(selector.getByRole('link')).toHaveText([/^EN/, /^PT/])
+})
+
+test('contact lists the LinkedIn profile', async ({ page }) => {
+  await page.goto('/en')
+  const link = page.getByTestId('contact-linkedin')
+  await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/douglas-liao/')
+  await expect(link).toContainText('linkedin.com/in/douglas-liao')
 })
 
 test('home page has prerendered metadata and content', async ({ page }) => {

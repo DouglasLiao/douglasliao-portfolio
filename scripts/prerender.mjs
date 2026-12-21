@@ -14,15 +14,14 @@ const { render, staticPaths, SITE_URL } = await import(
 )
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
-// Sends "/" to the stored or browser language before the bundle loads.
+// Sends "/" to the stored language, otherwise English (the default), before the bundle loads.
 const rootRedirect = `<script>(function(){var l=null;try{l=localStorage.getItem('lang')}catch(e){}
-if(l!=='pt'&&l!=='en'){var n=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
-l=/(^|,)pt/.test(n)?'pt':/(^|,)en/.test(n)?'en':'pt'}location.replace('/'+l+location.hash)})()</script>`
+if(l!=='pt'&&l!=='en')l='en';location.replace('/'+l+location.hash)})()</script>`
 
 function page(url, extraHead = '') {
   const { html, head, htmlLang } = render(url)
   return template
-    .replace('<html lang="pt-BR">', () => `<html lang="${htmlLang}">`)
+    .replace('<html lang="en">', () => `<html lang="${htmlLang}">`)
     .replace('<!--app-head-->', () => head + extraHead)
     .replace(
       '<div id="root"><!--app-html--></div>',
@@ -54,9 +53,9 @@ ${routes
     return `  <url>
     <loc>${SITE_URL}${route}</loc>
     <lastmod>${today}</lastmod>
-${alt('pt', 'pt-BR')}
 ${alt('en', 'en')}
-${alt('pt', 'x-default')}
+${alt('pt', 'pt-BR')}
+${alt('en', 'x-default')}
   </url>`
   })
   .join('\n')}

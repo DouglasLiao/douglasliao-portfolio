@@ -12,16 +12,16 @@ describe('navigation utilities', () => {
 
   it('lists every prerendered page in both languages', () => {
     expect(staticPaths()).toEqual([
-      '/pt',
-      '/pt/projects',
-      '/pt/projects/bemfarma',
-      '/pt/projects/quitto',
-      '/pt/projects/sentinela',
       '/en',
       '/en/projects',
       '/en/projects/bemfarma',
       '/en/projects/quitto',
-      '/en/projects/sentinela'
+      '/en/projects/sentinela',
+      '/pt',
+      '/pt/projects',
+      '/pt/projects/bemfarma',
+      '/pt/projects/quitto',
+      '/pt/projects/sentinela'
     ])
   })
 })
@@ -33,9 +33,9 @@ describe('route metadata', () => {
     expect(meta.htmlLang).toBe('en')
     expect(meta.canonical).toBe(`${SITE_URL}/en/projects/bemfarma`)
     expect(meta.alternates).toEqual([
-      { hrefLang: 'pt-BR', href: `${SITE_URL}/pt/projects/bemfarma` },
       { hrefLang: 'en', href: `${SITE_URL}/en/projects/bemfarma` },
-      { hrefLang: 'x-default', href: `${SITE_URL}/pt/projects/bemfarma` }
+      { hrefLang: 'pt-BR', href: `${SITE_URL}/pt/projects/bemfarma` },
+      { hrefLang: 'x-default', href: `${SITE_URL}/en/projects/bemfarma` }
     ])
     expect(meta.indexable).toBe(true)
   })
