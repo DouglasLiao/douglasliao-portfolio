@@ -1,9 +1,13 @@
 # Deployment (Vercel, free tier)
 
 `vercel.json` sets the framework, build command (`npm run build`) and output (`dist`), with
-`cleanUrls` and security/cache headers, so `/pt/projects/quitto` serves `dist/pt/projects/quitto/index.html`. No rewrites are
-needed: every page is a real file, and Vercel serves `dist/404.html` with a 404 status for anything
-else.
+security/cache headers. `/pt/projects/quitto` serves `dist/pt/projects/quitto/index.html` as a
+directory index, so no rewrites are needed, and Vercel serves `dist/404.html` with a 404 status for
+anything else.
+
+`cleanUrls` is deliberately **off**: it would answer every `.html` path with a 308 redirect, and the
+Google Search Console verification file (`public/google3b17f14befa63f8c.html`) must be served as
+is. Do not rename, reformat or delete that file (it is excluded from Prettier).
 
 ## Steps
 
