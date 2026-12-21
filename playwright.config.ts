@@ -11,10 +11,10 @@ export default defineConfig({
   reporter: process.env.GITHUB_ACTIONS
     ? [['github'], ['html', { open: 'never' }]]
     : [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'retain-on-failure' },
   webServer: {
     command: 'node scripts/serve-dist.mjs dist',
-    port: PORT,
+    url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     env: { PORT: String(PORT) }
   },

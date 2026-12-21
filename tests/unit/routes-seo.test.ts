@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { hashToId } from '@/lib/hash'
 import { staticPaths, switchLocalePath } from '@/lib/routes'
 import { getRouteMeta, renderHeadTags } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
@@ -55,5 +56,14 @@ describe('route metadata', () => {
     expect(html).toContain('<title>a &quot;b&quot; &lt;c&gt;</title>')
     expect(html).toContain('og:image')
     expect(html).toContain('twitter:card')
+  })
+})
+
+describe('hash links', () => {
+  it('decode escaped ids and survive malformed escapes', () => {
+    expect(hashToId('#contact')).toBe('contact')
+    expect(hashToId('#caf%C3%A9')).toBe('café')
+    expect(hashToId('#%')).toBe('%')
+    expect(hashToId('#%E0%A4%A')).toBe('%E0%A4%A')
   })
 })

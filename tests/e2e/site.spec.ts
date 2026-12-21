@@ -108,6 +108,16 @@ test('theme toggle switches and persists across reloads', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible()
 })
 
+test('a malformed hash does not blank the page', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/en#%')
+  await expect(page.getByRole('heading', { level: 1, name: 'Douglas Liao' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByRole('heading', { level: 1, name: 'Douglas Liao' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 test('unknown routes return 404 with the not-found page', async ({ page }) => {
   for (const url of ['/en/projects/unknown', '/nothing-here']) {
     const response = await page.goto(url)
