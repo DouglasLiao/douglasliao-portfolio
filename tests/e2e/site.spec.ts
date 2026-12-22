@@ -118,6 +118,88 @@ test('language switch keeps the page and persists', async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/)
 })
 
+/**
+ * id of the section being read, or 'top' before the first section. Same rule as
+ * captureScrollAnchor: a section counts once its top reaches where a "#section" link puts it.
+ */
+async function sectionAtTop(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    let current = 'top'
+    for (const section of document.querySelectorAll('main section[id]')) {
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+      const line = Math.max(headerBottom, padding + margin) + 1
+      if (section.getBoundingClientRect().top > line) break
+      current = section.id
+    }
+    return current
+  })
+}
+
+/**
+ * Clicks a language link where it is, like a reader would. locator.click() first scrolls the
+ * page to reveal the target, even inside the sticky header, which would move the reader.
+ */
+async function switchLanguage(page: Page, name: 'English' | 'Português') {
+  const box = await page.getByRole('link', { name }).boundingBox()
+  if (!box) throw new Error(`language link "${name}" is not visible`)
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+}
+
+async function scrollToSection(page: Page, id: string) {
+  await page.evaluate((target) => {
+    const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    const el = document.getElementById(target)
+    if (el) {
+      const top = window.scrollY + el.getBoundingClientRect().top - header + 40
+      window.scrollTo({ top, behavior: 'instant' })
+    }
+  }, id)
+}
+
+test.describe('scroll position when switching language', () => {
+  test('keeps the section being read', async ({ page }) => {
+    await page.goto('/en')
+    await scrollToSection(page, 'skills')
+    await expect.poll(() => sectionAtTop(page)).toBe('skills')
+    await switchLanguage(page, 'Português')
+    await expect(page).toHaveURL(/\/pt$/)
+    await expect.poll(() => sectionAtTop(page)).toBe('skills')
+  })
+
+  test('ignores a stale #section after scrolling back to the top', async ({ page }) => {
+    await page.goto('/en')
+    await page.getByRole('link', { name: 'See projects' }).click()
+    await expect(page).toHaveURL(/\/en#projects$/)
+    await expect.poll(() => sectionAtTop(page)).toBe('projects')
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await switchLanguage(page, 'Português')
+    await expect(page).toHaveURL(/\/pt$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Douglas Liao' })).toBeInViewport()
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+
+  test('keeps the section on a case study', async ({ page }) => {
+    await page.goto('/en/projects/quitto')
+    await scrollToSection(page, 'decisions')
+    await expect.poll(() => sectionAtTop(page)).toBe('decisions')
+    await switchLanguage(page, 'Português')
+    await expect(page).toHaveURL(/\/pt\/projects\/quitto$/)
+    await expect.poll(() => sectionAtTop(page)).toBe('decisions')
+  })
+})
+
+test('a #section link scrolls again after the reader scrolled away', async ({ page }) => {
+  await page.goto('/en')
+  const seeProjects = page.getByRole('link', { name: 'See projects' })
+  await seeProjects.click()
+  await expect.poll(() => sectionAtTop(page)).toBe('projects')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await seeProjects.click()
+  await expect.poll(() => sectionAtTop(page)).toBe('projects')
+})
+
 test('theme toggle switches and persists across reloads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/en')
