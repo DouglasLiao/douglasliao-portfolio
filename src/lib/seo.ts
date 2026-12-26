@@ -96,6 +96,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
       description: project.tagline[locale],
       canonical: url(clean),
       alternates: alternatesFor(clean),
+      image: `${SITE_URL}/images/og/${project.slug}.png`,
       type: 'article',
       indexable: true
     }
@@ -123,7 +124,7 @@ export function renderHeadTags(meta: RouteMeta): string {
     `<meta property="og:url" content="${escape(meta.canonical)}" />`,
     `<meta property="og:image" content="${escape(meta.image)}" />`,
     `<meta property="og:locale" content="${meta.ogLocale}" />`,
-    '<meta name="twitter:card" content="summary" />',
+    `<meta name="twitter:card" content="${meta.type === 'article' ? 'summary_large_image' : 'summary'}" />`,
     `<meta name="twitter:title" content="${escape(meta.title)}" />`,
     `<meta name="twitter:description" content="${escape(meta.description)}" />`,
     `<meta name="twitter:image" content="${escape(meta.image)}" />`

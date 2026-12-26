@@ -47,6 +47,12 @@ describe('route metadata', () => {
     expect(getRouteMeta('/pt/projects/quitto/extra').indexable).toBe(false)
   })
 
+  it('uses a project preview image on case studies', () => {
+    const meta = getRouteMeta('/en/projects/quitto')
+    expect(meta.image).toBe(`${SITE_URL}/images/og/quitto.png`)
+    expect(renderHeadTags(meta)).toContain('summary_large_image')
+  })
+
   it('ignores a trailing slash', () => {
     expect(getRouteMeta('/pt/').canonical).toBe(`${SITE_URL}/pt`)
   })
