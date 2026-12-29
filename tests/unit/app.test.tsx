@@ -33,7 +33,7 @@ describe('home page', () => {
     expect(
       experience.compareDocumentPosition(projects) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
-    expect(screen.getByText(/Full Stack Developer · ZPE Systems/)).toBeInTheDocument()
+    expect(screen.getByText(/Full Stack Software Engineer · ZPE Systems/)).toBeInTheDocument()
     expect(screen.getByText(/Aug 2023/)).toBeInTheDocument()
   })
 
