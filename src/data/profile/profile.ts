@@ -13,7 +13,7 @@ export const profile = {
     pt: '/cv/douglas-liao-cv-pt.pdf',
     en: '/cv/douglas-liao-cv-en.pdf'
   } as Localized | null,
-  /** Not public (owner, 2026-12-21). Keep null unless the owner approves an address. */
+  /** Public contact address, approved by the owner on 2026-12-29. */
   email: 'douglasliaozy@gmail.com',
   photo: { src: '/images/douglas-liao.jpg', width: 426, height: 426 },
   /** Source of this site, shown in the footer once the repository exists. */

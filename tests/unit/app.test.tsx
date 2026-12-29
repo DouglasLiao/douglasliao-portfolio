@@ -48,7 +48,10 @@ describe('home page', () => {
     expect(screen.getByTestId('contact-github')).toHaveAttribute('href', profile.githubUrl)
     expect(screen.getByTestId('contact-github')).toHaveAttribute('rel', 'noopener noreferrer')
     expect(screen.getByTestId('contact-github')).toHaveTextContent('GitHub: github.com/DouglasLiao')
-    expect(screen.queryByTestId('contact-email')).toBeNull()
+    expect(screen.getByTestId('contact-email')).toHaveAttribute(
+      'href',
+      `mailto:${profile.email ?? ''}`
+    )
     expect(screen.getByTestId('contact-linkedin')).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/douglas-liao/'
