@@ -16,7 +16,15 @@ function Placeholder({ text }: { text: string }) {
  * assistive technology; the same information is in the text list below it, which is also
  * prerendered so search engines and no-JS readers get it.
  */
-export function SystemMapFigure({ map, titleId }: { map: SystemMap; titleId: string }) {
+export function SystemMapFigure({
+  map,
+  titleId,
+  testId = 'system-map'
+}: {
+  map: SystemMap
+  titleId: string
+  testId?: string
+}) {
   const { t, l } = useI18n()
   const isClient = useIsClient()
   const coarse = useCoarsePointer()
@@ -27,7 +35,7 @@ export function SystemMapFigure({ map, titleId }: { map: SystemMap; titleId: str
   }
 
   return (
-    <figure aria-labelledby={titleId} data-testid="system-map">
+    <figure aria-labelledby={titleId} data-testid={testId}>
       <p className="prose-text text-muted">{l(map.caption)}</p>
 
       <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">

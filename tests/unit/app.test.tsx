@@ -104,26 +104,29 @@ describe('mobile menu', () => {
 })
 
 describe('case studies', () => {
-  it.each(['bemfarma', 'quitto', 'sentinela'])('%s renders all twelve sections', (slug) => {
-    renderAt(`/en/projects/${slug}`)
-    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(headings).toEqual(
-      expect.arrayContaining([
-        'Overview',
-        'Problem',
-        'Objectives',
-        'Architecture',
-        'Technology stack',
-        'Main functionality',
-        'Engineering decisions',
-        'Challenges',
-        'Testing strategy',
-        'Current implementation status',
-        'Next steps',
-        'Repository'
-      ])
-    )
-  })
+  it.each(['bemfarma', 'quitto', 'sentinela', 'network-learn'])(
+    '%s renders all twelve sections',
+    (slug) => {
+      renderAt(`/en/projects/${slug}`)
+      const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+      expect(headings).toEqual(
+        expect.arrayContaining([
+          'Overview',
+          'Problem',
+          'Objectives',
+          'Architecture',
+          'Technology stack',
+          'Main functionality',
+          'Engineering decisions',
+          'Challenges',
+          'Testing strategy',
+          'Current implementation status',
+          'Next steps',
+          'Repository'
+        ])
+      )
+    }
+  )
 
   it('shows Sentinela planned work as planned', () => {
     renderAt('/en/projects/sentinela')

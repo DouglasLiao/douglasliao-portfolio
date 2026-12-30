@@ -14,7 +14,7 @@ take precedence. Architecture changes must be reflected in [`docs/ARCHITECTURE.m
 ## Hard rules
 
 1. **The showcased repositories are read-only.** Never push, branch, open issues/PRs or change
-   settings in `DouglasLiao/bemfarma`, `quitto` or `sentinela`. Read them from a throwaway clone.
+   settings in `DouglasLiao/bemfarma`, `quitto`, `sentinela` or `network-learn`. Read them from a throwaway clone.
 2. **No invented facts.** No fabricated experience, metrics, users, coverage or deployments. Every
    project claim has an evidence level and a source path ([content.md](.agents/content.md)).
 3. **Language.** Code, identifiers, comments, tests, docs and commit messages are in English.

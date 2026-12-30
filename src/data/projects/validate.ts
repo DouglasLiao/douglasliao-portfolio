@@ -61,6 +61,19 @@ export function validateProject(project: Project): string[] {
     )
   })
 
+  project.architecture.flows?.forEach((flow, i) => {
+    checkText(flow.title, `flows[${i}].title`)
+    checkText(flow.map.caption, `flows[${i}].caption`)
+    flow.map.nodes.forEach((n) => {
+      checkText(n.detail, `flows[${i}].nodes.${n.id}.detail`)
+      if (typeof n.label !== 'string') checkText(n.label, `flows[${i}].nodes.${n.id}.label`)
+    })
+    flow.map.edges.forEach((e) => checkText(e.label, `flows[${i}].edges.${e.id}.label`))
+    validateSystemMap(flow.map.nodes, flow.map.edges).forEach((p) =>
+      problems.push(where(`flows[${i}]: ${p}`))
+    )
+  })
+
   const system = project.architecture.system
   checkText(system.caption, 'system.caption')
   system.nodes.forEach((n) => {

@@ -8,6 +8,7 @@ const pages = [
   '/en/projects/bemfarma',
   '/pt/projects/quitto',
   '/en/projects/sentinela',
+  '/pt/projects/network-learn',
   '/en/nope'
 ]
 

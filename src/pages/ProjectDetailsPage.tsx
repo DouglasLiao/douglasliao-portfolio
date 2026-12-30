@@ -137,6 +137,20 @@ export function ProjectDetailsPage() {
             <div className="mt-3">
               <SystemMapFigure map={project.architecture.system} titleId="system-map-title" />
             </div>
+            {project.architecture.flows?.map((flow, i) => (
+              <section key={flow.title.en} aria-labelledby={`flow-map-title-${i}`}>
+                <h3 id={`flow-map-title-${i}`} className="mt-10 font-serif text-xl font-semibold">
+                  {l(flow.title)}
+                </h3>
+                <div className="mt-3">
+                  <SystemMapFigure
+                    map={flow.map}
+                    titleId={`flow-map-title-${i}`}
+                    testId={`flow-map-${i}`}
+                  />
+                </div>
+              </section>
+            ))}
             <div className="mt-8 space-y-6">
               {project.architecture.diagrams.map((d) => (
                 <ArchitectureDiagram key={d.title.en} diagram={d} />

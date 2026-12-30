@@ -18,11 +18,13 @@ describe('navigation utilities', () => {
       '/en/projects/bemfarma',
       '/en/projects/quitto',
       '/en/projects/sentinela',
+      '/en/projects/network-learn',
       '/pt',
       '/pt/projects',
       '/pt/projects/bemfarma',
       '/pt/projects/quitto',
-      '/pt/projects/sentinela'
+      '/pt/projects/sentinela',
+      '/pt/projects/network-learn'
     ])
   })
 })
