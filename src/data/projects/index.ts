@@ -2,8 +2,9 @@ import type { Project, ProjectSlug } from '@/types'
 import { bemfarma } from './bemfarma'
 import { quitto } from './quitto'
 import { sentinela } from './sentinela'
+import { networkLearn } from './network-learn'
 
-export const projects: readonly Project[] = [bemfarma, quitto, sentinela]
+export const projects: readonly Project[] = [bemfarma, quitto, sentinela, networkLearn]
 
 export function getProject(slug: string | undefined): Project | undefined {
   return projects.find((p) => p.slug === slug)

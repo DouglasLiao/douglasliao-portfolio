@@ -9,8 +9,13 @@ function projectOrFail(slug: string) {
 }
 
 describe('project data', () => {
-  it('contains the three showcased projects in order', () => {
-    expect(projects.map((p) => p.slug)).toEqual(['bemfarma', 'quitto', 'sentinela'])
+  it('contains the four showcased projects in order', () => {
+    expect(projects.map((p) => p.slug)).toEqual([
+      'bemfarma',
+      'quitto',
+      'sentinela',
+      'network-learn'
+    ])
   })
 
   it.each(projects.map((p) => [p.slug, p] as const))(
@@ -24,7 +29,8 @@ describe('project data', () => {
     expect(projects.map(repositoryUrl)).toEqual([
       'https://github.com/DouglasLiao/bemfarma',
       'https://github.com/DouglasLiao/quitto',
-      'https://github.com/DouglasLiao/sentinela'
+      'https://github.com/DouglasLiao/sentinela',
+      'https://github.com/DouglasLiao/network-learn'
     ])
   })
 

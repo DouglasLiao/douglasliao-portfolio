@@ -93,7 +93,7 @@ test('navigation reaches sections and case studies', async ({ page }) => {
   await expect(page).toHaveTitle(/Sentinela/)
 })
 
-for (const slug of ['bemfarma', 'quitto', 'sentinela']) {
+for (const slug of ['bemfarma', 'quitto', 'sentinela', 'network-learn']) {
   test(`case study ${slug} loads directly in both languages`, async ({ page }) => {
     for (const [lang, heading] of [
       ['pt', 'Estado atual da implementação'],
@@ -251,7 +251,7 @@ test('sitemap and robots are published', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.status()).toBe(200)
   const xml = await sitemap.text()
-  expect(xml.match(/<loc>/g)).toHaveLength(10)
+  expect(xml.match(/<loc>/g)).toHaveLength(12)
   const robots = await (await request.get('/robots.txt')).text()
   expect(robots).toContain('Sitemap:')
 })
@@ -269,7 +269,8 @@ test('the hydrated page logs no errors', async ({ page }) => {
 for (const [slug, nodes, edges] of [
   ['bemfarma', 9, 9],
   ['quitto', 10, 9],
-  ['sentinela', 9, 9]
+  ['sentinela', 9, 9],
+  ['network-learn', 9, 9]
 ] as const) {
   test(`${slug} system map renders as an interactive diagram and as text`, async ({ page }) => {
     await page.goto(`/en/projects/${slug}`)
@@ -283,6 +284,21 @@ for (const [slug, nodes, edges] of [
     await expect(map.getByTestId('system-map-text')).toBeVisible()
   })
 }
+
+test('network-learn shows the repository map and the journey flowchart', async ({ page }) => {
+  await page.goto('/en/projects/network-learn')
+  for (const [id, nodes, edges] of [
+    ['flow-map-0', 8, 11],
+    ['flow-map-1', 8, 7]
+  ] as const) {
+    const map = page.getByTestId(id)
+    await map.scrollIntoViewIfNeeded()
+    await expect(map.locator('.react-flow__node')).toHaveCount(nodes)
+    await expect(map.locator('.react-flow__edge')).toHaveCount(edges)
+    await expect(map.getByTestId('system-map-text').locator('li')).toHaveCount(edges)
+  }
+  await expect(page.getByRole('heading', { level: 3, name: 'Repository map' })).toBeVisible()
+})
 
 test('system map follows the language and stays inside the page', async ({ page }) => {
   await page.goto('/pt/projects/quitto')

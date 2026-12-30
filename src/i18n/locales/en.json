@@ -5,7 +5,7 @@
     "siteTitle": "Douglas Liao · Software Engineer",
     "homeDescription": "Portfolio of Douglas Liao, Python full stack developer with 5 years at ZPE Systems on a SaaS platform used in the US and Europe. Case studies on transactional consistency, business rules and operational automation.",
     "projectsTitle": "Projects",
-    "projectsDescription": "Three independent software engineering projects: BemFarma, Quitto and Sentinela.",
+    "projectsDescription": "Four independent software engineering projects: BemFarma, Quitto, Sentinela and Redes Interativas.",
     "notFoundTitle": "Page not found"
   },
   "a11y": {
@@ -51,7 +51,7 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Three independent projects, each with a different engineering concern. They are study projects under active development; every case study separates what is implemented from what is planned.",
+    "intro": "Four independent projects, each with a different engineering concern. They are study projects under active development; every case study separates what is implemented from what is planned.",
     "repository": "Repository",
     "caseStudy": "Case study",
     "viewAll": "View all projects",

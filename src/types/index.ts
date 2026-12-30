@@ -78,12 +78,18 @@ export interface SystemMap {
   edges: SystemEdge[]
 }
 
+/** An extra React Flow map shown under the system map, e.g. the repository layers or a flowchart. */
+export interface FlowMap {
+  title: Localized
+  map: SystemMap
+}
+
 export interface StackGroup {
   label: Localized
   items: string[]
 }
 
-export type ProjectSlug = 'bemfarma' | 'quitto' | 'sentinela'
+export type ProjectSlug = 'bemfarma' | 'quitto' | 'sentinela' | 'network-learn'
 
 export interface Project {
   slug: ProjectSlug
@@ -97,7 +103,7 @@ export interface Project {
   overview: Localized
   problem: Localized
   objectives: Localized<string[]>
-  architecture: { summary: Localized; system: SystemMap; diagrams: Diagram[] }
+  architecture: { summary: Localized; system: SystemMap; flows?: FlowMap[]; diagrams: Diagram[] }
   stack: StackGroup[]
   features: StatusItem[]
   decisions: Decision[]

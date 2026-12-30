@@ -1,15 +1,16 @@
 # Project analysis
 
-Read-only audit of the three showcased repositories, done on **2026-12-21** from shallow clones of
+Read-only audit of the showcased repositories, done on **2026-12-21** from shallow clones of
 their default branches. Nothing was pushed, opened or changed in them. The repository tests were
 **not run** for this site (they need each project's Docker stack); claims are therefore marked
 "implemented" (code and tests exist), never "verified".
 
-| Repository            | Branch | Commit read |
-| --------------------- | ------ | ----------- |
-| DouglasLiao/bemfarma  | master | `278fb01`   |
-| DouglasLiao/quitto    | main   | `d8a7ce1`   |
-| DouglasLiao/sentinela | main   | `6914ddc`   |
+| Repository                | Branch | Commit read                 |
+| ------------------------- | ------ | --------------------------- |
+| DouglasLiao/bemfarma      | master | `278fb01`                   |
+| DouglasLiao/quitto        | main   | `d8a7ce1`                   |
+| DouglasLiao/sentinela     | main   | `6914ddc`                   |
+| DouglasLiao/network-learn | main   | `a78c058` (read 2026-12-29) |
 
 ## Corrections to the original brief
 
@@ -29,6 +30,11 @@ The brief was a good starting point, but these points did not match the reposito
   AI agent yet; repositories are in memory (SQLAlchemy is step 2). Its README describes BemFarma as a
   "Django monolith plus a Go Stock Sync service", which no longer matches the BemFarma repository; the
   site describes only the contract, not BemFarma's stack, on the Sentinela page.
+
+- **Redes Interativas (network-learn).** Added on 2026-12-29. A static Next.js site with 7 journeys
+  and 37 simulators (README). It has no CI workflow in the repository; tests run through `make check`
+  (Vitest engines, Playwright e2e against the production image). No production URL is documented,
+  so the case study links only to the repository.
 
 ## Where each claim comes from
 

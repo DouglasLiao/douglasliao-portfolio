@@ -69,6 +69,9 @@ make a 9–10 node map readable on any screen.
   the page; touch devices pinch to zoom instead of panning, so the page never traps a finger.
 - Theme: React Flow's CSS variables are mapped to our tokens in `src/styles/index.css`, and its
   stylesheet already follows the `.dark` class on `<html>`.
+- Extra maps: `architecture.flows` (optional `FlowMap[]`) adds more React Flow figures under the
+  system map, such as a repository layer map or a flowchart. Each one reuses `SystemMapFigure`
+  (with its own `data-testid`, `flow-map-<n>`) and goes through the same `validateProject()` checks.
 
 ## Layout
 
